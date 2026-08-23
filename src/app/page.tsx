@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WaitlistForm } from "@/components/waitlist-form";
 import { reportTypes } from "@/lib/reports";
 
 export default function Home() {
@@ -24,6 +25,8 @@ export default function Home() {
             </p>
           </div>
         </header>
+
+        <WaitlistForm />
 
         <section className="flex flex-col gap-4" aria-labelledby="directory">
           <div className="flex items-baseline justify-between gap-4">

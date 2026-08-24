@@ -87,9 +87,16 @@ export default async function WeekReportPage({ params }: WeekReportPageProps) {
               >
                 {section.heading}
               </h2>
-              <p className="whitespace-pre-wrap text-base leading-7 text-zinc-700 dark:text-zinc-300">
-                {section.body}
-              </p>
+              <div className="flex flex-col gap-3">
+                {section.body.split(/\n\n+/).map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="text-base leading-7 text-zinc-700 dark:text-zinc-300"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
             </section>
           ))}
         </div>

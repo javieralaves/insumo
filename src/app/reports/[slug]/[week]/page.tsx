@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SiteShell } from "@/components/site-shell";
 import {
   getWeeklyTrainingLoadFeed,
   listWeeklyTrainingLoadFeeds,
@@ -54,62 +55,76 @@ export default async function WeekReportPage({ params }: WeekReportPageProps) {
   const report = generateWeeklyTrainingLoadReport(feed);
 
   return (
-    <div className="flex flex-1 flex-col bg-zinc-50 font-sans text-zinc-950 dark:bg-black dark:text-zinc-50">
-      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-10 px-6 py-16 sm:py-24">
-        <div className="flex flex-col gap-3">
-          <Link
-            href={`/reports/${slug}`}
-            className="w-fit font-mono text-sm text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50"
-          >
-            ← {reportType.name}
-          </Link>
-          <p className="font-mono text-xs text-zinc-400">
+    <SiteShell backHref={`/reports/${slug}`} backLabel={reportType.name}>
+      <article className="flex flex-col gap-12">
+        <header className="animate-rise flex flex-col gap-3">
+          <p className="font-mono text-[11px] tracking-[0.04em] text-ink-faint">
             {report.slug}/{report.weekStart}
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight">
+          <h1 className="max-w-[20ch] text-[1.75rem] font-semibold leading-[1.15] tracking-[-0.03em] text-ink sm:text-[2rem]">
             {report.title}
           </h1>
-          <p className="text-base leading-7 text-zinc-600 dark:text-zinc-400">
+          <p className="text-[1.05rem] leading-7 text-ink-soft">
             {report.weekRangeLabel}
           </p>
-        </div>
+          <div
+            className="rule-draw mt-2 h-px w-14 bg-accent"
+            aria-hidden="true"
+          />
+        </header>
 
-        <div className="flex flex-col gap-10">
-          {report.sections.map((section) => (
+        <div className="animate-rise-delay-1 flex flex-col gap-11">
+          {report.sections.map((section, index) => (
             <section
               key={section.id}
-              className="flex flex-col gap-3"
+              className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-3"
               aria-labelledby={section.id}
             >
-              <h2
-                id={section.id}
-                className="text-sm font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400"
+              <span
+                className="pt-1 font-mono text-[11px] tabular-nums text-ink-faint"
+                aria-hidden="true"
               >
-                {section.heading}
-              </h2>
+                {String(index + 1).padStart(2, "0")}
+              </span>
               <div className="flex flex-col gap-3">
-                {section.body.split(/\n\n+/).map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="text-base leading-7 text-zinc-700 dark:text-zinc-300"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
+                <h2
+                  id={section.id}
+                  className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted"
+                >
+                  {section.heading}
+                </h2>
+                <div className="flex flex-col gap-3.5">
+                  {section.body.split(/\n\n+/).map((paragraph) => (
+                    <p
+                      key={paragraph}
+                      className="text-[1.05rem] leading-[1.7] text-ink-soft"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
               </div>
             </section>
           ))}
         </div>
 
-        <p className="border-t border-zinc-200 pt-6 font-mono text-xs text-zinc-400 dark:border-zinc-800">
-          Generated deterministically from feed{" "}
-          <span className="text-zinc-600 dark:text-zinc-500">
-            weekly-training-load-{report.weekStart}
-          </span>
-          . Context fields: week-range, sessions, planned-vs-actual,
-          athlete-notes.
-        </p>
-      </main>
-    </div>
+        <footer className="animate-rise-delay-2 flex flex-col gap-3 border-t border-rule pt-6">
+          <p className="font-mono text-[11px] leading-5 tracking-[0.02em] text-ink-faint">
+            Generated deterministically from feed{" "}
+            <span className="text-ink-muted">
+              weekly-training-load-{report.weekStart}
+            </span>
+            . Context fields: week-range, sessions, planned-vs-actual,
+            athlete-notes.
+          </p>
+          <Link
+            href={`/reports/${slug}`}
+            className="w-fit font-mono text-[11px] tracking-[0.04em] text-ink-muted transition-colors duration-200 hover:text-accent"
+          >
+            ← {reportType.name}
+          </Link>
+        </footer>
+      </article>
+    </SiteShell>
   );
 }

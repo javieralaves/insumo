@@ -47,6 +47,38 @@ export const reportTypes: ReportType[] = [
       },
     ],
   },
+  {
+    slug: "interview-debrief",
+    name: "Interview debrief",
+    summary:
+      "A hiring debrief from independent scorecards: where the panel agrees, where it splits, and what the evidence supports.",
+    context: [
+      {
+        id: "role-bar",
+        label: "Role bar",
+        description:
+          "Role title, 4–6 competencies, the rating scale, and what “hire” means for this role. Without a written bar, scores are vibes.",
+      },
+      {
+        id: "candidate-round",
+        label: "Candidate and round",
+        description:
+          "Candidate, date, stage/round. So the report is about one loop, not a career.",
+      },
+      {
+        id: "scorecards",
+        label: "Scorecards",
+        description:
+          "Independent interviewer submissions, filed before the debrief. Each: interviewer, assigned area, rating per competency, one evidence note per rating (observable fact or quote, not “seemed strong”), overall rec (strong hire / hire / no-hire / strong no-hire), confidence. Independent recs are the point of paid ATS debriefs.",
+      },
+      {
+        id: "gaps",
+        label: "Coverage gaps",
+        description:
+          "Competencies not covered by at least two interviewers, missing scorecards, open questions, conditions already on the table. Paid debriefs treat missing evidence as missing, not as a fail.",
+      },
+    ],
+  },
 ];
 
 export function getReportType(slug: string): ReportType | undefined {

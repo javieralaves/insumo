@@ -1,13 +1,42 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { generateLatestWeeklyTrainingLoad } from "./actions";
+import {
+  generateLatestInterviewDebrief,
+  generateLatestWeeklyTrainingLoad,
+} from "./actions";
 import { SiteShell } from "@/components/site-shell";
-import { getLatestWeeklyTrainingLoadFeed } from "@/lib/feeds";
+import {
+  getLatestInterviewDebriefFeed,
+  getLatestWeeklyTrainingLoadFeed,
+} from "@/lib/feeds";
 import { getReportType, reportTypes } from "@/lib/reports";
 
 type ReportPageProps = {
   params: Promise<{ slug: string }>;
 };
+
+type GenerateConfig = {
+  feedLabel: string;
+  action: () => Promise<void>;
+};
+
+function getGenerateConfig(slug: string): GenerateConfig | null {
+  if (slug === "weekly-training-load") {
+    const feed = getLatestWeeklyTrainingLoadFeed();
+    return {
+      feedLabel: feed.weekRange.label,
+      action: generateLatestWeeklyTrainingLoad,
+    };
+  }
+  if (slug === "interview-debrief") {
+    const feed = getLatestInterviewDebriefFeed();
+    return {
+      feedLabel: `${feed.candidateRound.candidate} · ${feed.candidateRound.date} · ${feed.candidateRound.stage}`,
+      action: generateLatestInterviewDebrief,
+    };
+  }
+  return null;
+}
 
 export function generateStaticParams() {
   return reportTypes.map((report) => ({ slug: report.slug }));
@@ -35,8 +64,7 @@ export default async function ReportPage({ params }: ReportPageProps) {
     notFound();
   }
 
-  const canGenerate = slug === "weekly-training-load";
-  const latestFeed = canGenerate ? getLatestWeeklyTrainingLoadFeed() : null;
+  const generate = getGenerateConfig(slug);
 
   return (
     <SiteShell backHref="/" backLabel="Directory">
@@ -99,7 +127,7 @@ export default async function ReportPage({ params }: ReportPageProps) {
           </ol>
         </section>
 
-        {canGenerate && latestFeed ? (
+        {generate ? (
           <section
             className="animate-rise-delay-2 flex flex-col gap-4"
             aria-labelledby="generate"
@@ -114,12 +142,12 @@ export default async function ReportPage({ params }: ReportPageProps) {
               <p className="max-w-[44ch] text-[0.95rem] leading-6 text-ink-soft">
                 First feed frozen for{" "}
                 <span className="font-mono text-[0.85em] text-ink-soft">
-                  {latestFeed.weekRange.label}
+                  {generate.feedLabel}
                 </span>
                 . Deterministic — no model call.
               </p>
             </div>
-            <form action={generateLatestWeeklyTrainingLoad}>
+            <form action={generate.action}>
               <button
                 type="submit"
                 className="bg-accent px-5 py-2.5 text-[0.95rem] font-semibold tracking-[-0.01em] text-paper-raised transition-colors duration-200 hover:bg-accent-hover"

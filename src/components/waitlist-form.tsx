@@ -40,22 +40,22 @@ export function WaitlistForm() {
   }
 
   return (
-    <section className="flex flex-col gap-3" aria-labelledby="waitlist">
-      <div className="flex flex-col gap-1">
+    <section className="flex flex-col gap-4" aria-labelledby="waitlist">
+      <div className="flex flex-col gap-1.5">
         <h2
           id="waitlist"
-          className="text-sm font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400"
+          className="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted"
         >
           Waitlist
         </h2>
-        <p className="text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+        <p className="text-[0.95rem] leading-6 text-ink-soft">
           Leave an email for early access. No marketing blast.
         </p>
       </div>
 
       <form
         onSubmit={onSubmit}
-        className="flex flex-col gap-3 sm:flex-row sm:items-center"
+        className="flex flex-col gap-2.5 sm:flex-row sm:items-stretch"
       >
         <label className="sr-only" htmlFor="waitlist-email">
           Email
@@ -70,12 +70,12 @@ export function WaitlistForm() {
           onChange={(event) => setEmail(event.target.value)}
           placeholder="you@example.com"
           disabled={status === "loading"}
-          className="w-full flex-1 border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-950 outline-none ring-zinc-400 placeholder:text-zinc-400 focus:ring-2 disabled:opacity-60 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-50 dark:placeholder:text-zinc-500"
+          className="w-full flex-1 border border-rule bg-paper-raised px-3.5 py-2.5 text-[0.95rem] text-ink outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-ink-faint focus:border-accent focus:shadow-[0_0_0_3px_var(--focus-ring)] disabled:opacity-60"
         />
         <button
           type="submit"
           disabled={status === "loading"}
-          className="border border-zinc-950 bg-zinc-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:opacity-60 dark:border-zinc-50 dark:bg-zinc-50 dark:text-zinc-950 dark:hover:bg-zinc-200"
+          className="shrink-0 bg-accent px-5 py-2.5 text-[0.95rem] font-semibold tracking-[-0.01em] text-paper-raised transition-colors duration-200 hover:bg-accent-hover disabled:opacity-60"
         >
           {status === "loading" ? "Saving…" : "Join"}
         </button>
@@ -86,8 +86,8 @@ export function WaitlistForm() {
           role="status"
           className={
             status === "error"
-              ? "text-sm text-red-600 dark:text-red-400"
-              : "text-sm text-zinc-600 dark:text-zinc-400"
+              ? "text-sm text-danger"
+              : "text-sm text-ink-muted"
           }
         >
           {message}
